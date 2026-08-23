@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>AutoSilica AI</title>
+  <desc>AutoSilica AI technology emblem</desc>
+
+  <!-- Solid square background required for reliable BIMI rendering -->
+  <rect x="0" y="0" width="512" height="512" fill="#050817"/>
+
+  <!-- Outer orbital ring -->
+  <path d="M256 28 A228 228 0 1 1 256 484 A228 228 0 1 1 256 28"
+        fill="none" stroke="#1687ff" stroke-width="12"/>
+
+  <!-- Circuit traces -->
+  <g fill="none" stroke="#12c9e8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M62 190 H150 L174 214 H218"/>
+    <path d="M52 235 H138 L160 257 H214"/>
+    <path d="M68 280 H176"/>
+    <path d="M52 325 H145 L168 302 H214"/>
+    <path d="M78 370 H144 L170 344 H218"/>
+  </g>
+  <g fill="#050817" stroke="#12c9e8" stroke-width="8">
+    <circle cx="62" cy="190" r="11"/>
+    <circle cx="52" cy="235" r="11"/>
+    <circle cx="68" cy="280" r="11"/>
+    <circle cx="52" cy="325" r="11"/>
+    <circle cx="78" cy="370" r="11"/>
+  </g>
+
+  <!-- Stylized A -->
+  <path d="M205 390 L282 122 L344 122 L420 390 L365 390 L348 328 L271 328 L253 390 Z
+           M286 275 L335 275 L311 187 Z"
+        fill="#1687ff" fill-rule="evenodd"/>
+
+  <!-- Orbital arc -->
+  <path d="M238 82 C335 38 421 95 421 192 C421 282 357 345 292 353"
+        fill="none" stroke="#12c9e8" stroke-width="9"/>
+
+  <!-- Microchip -->
+  <rect x="318" y="252" width="62" height="62" rx="8"
+        fill="#050817" stroke="#12c9e8" stroke-width="8"/>
+  <g stroke="#12c9e8" stroke-width="7" stroke-linecap="round">
+    <path d="M329 238 V252 M348 238 V252 M367 238 V252"/>
+    <path d="M329 314 V328 M348 314 V328 M367 314 V328"/>
+    <path d="M304 267 H318 M304 284 H318 M304 301 H318"/>
+    <path d="M380 267 H394 M380 284 H394 M380 301 H394"/>
+  </g>
+
+  <!-- Star -->
+  <path d="M430 92 V126 M413 109 H447 M418 97 L442 121 M442 97 L418 121"
+        stroke="#12c9e8" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Small brand label -->
+  <text x="256" y="445" text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="25" font-weight="bold" fill="#ffffff">AutoSilica AI</text>
+</svg>
