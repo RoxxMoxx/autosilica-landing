@@ -49,6 +49,8 @@
   <path d="M430 92 V126 M413 109 H447 M418 97 L442 121 M442 97 L418 121"
         stroke="#12c9e8" stroke-width="5" stroke-linecap="round"/>
 
+  
+
   <!-- Small brand label -->
   <text x="256" y="445" text-anchor="middle"
         font-family="Arial, Helvetica, sans-serif"
