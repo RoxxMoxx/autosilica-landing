@@ -69,9 +69,7 @@ header.solid,header.open{background:rgba(4,7,15,.86);backdrop-filter:blur(16px);
 .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(720px 520px at 78% 34%,rgba(59,123,255,.22),transparent 68%),radial-gradient(500px 380px at 8% 0,rgba(56,213,255,.10),transparent 70%)}
 .hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,175,235,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(140,175,235,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 40%,#000 15%,transparent 75%);pointer-events:none}
 .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line2);border-radius:99px;font:500 13px var(--fm);letter-spacing:.1em;color:var(--mut);background:rgba(8,14,27,.7)}
-.tag i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-h1{font-size:clamp(40px,5.6vw,70px);font-weight:700;margin:24px 0 22px}
+h1{font-size:clamp(40px,5.6vw,70px);font-weight:700;margin:0 0 22px}
 .hero p.sub{font-size:21px;color:var(--mut);max-width:560px}
 .hero p.sub strong{color:var(--tx);font-weight:600}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
@@ -271,7 +269,6 @@ footer .fine{margin-top:24px}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="tag"><i></i>MVP READY · OPEN FOR PILOTS</span>
       <h1>Post-silicon validation, <span class="grad">end to end.</span></h1>
       <p class="sub">A specification-driven, <strong>no-code AI platform</strong> that takes you from datasheet to engineering-ready report: test planning, code generation, instrument control, PVT characterization and failure analysis in one place.</p>
       <div class="cta">
