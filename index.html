@@ -1,338 +1,589 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AutoSilica AI — Post-Silicon Validation, Automated</title>
-<meta name="description" content="AutoSilica AI automates post-silicon SoC validation end to end — PVT characterization, execution, analysis, and reporting — built on a safety-gated, vendor-agnostic instrument automation platform." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoSilica AI — End-to-End Post-Silicon Validation, Powered by AI</title>
+<meta name="description" content="AutoSilica AI is a specification-driven, no-code AI platform that automates post-silicon validation end to end: test planning, instrument control, PVT characterization, debug and engineering-ready reports.">
+<link rel="canonical" href="https://autosilica.online/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://autosilica.online/">
+<meta property="og:title" content="AutoSilica AI — End-to-End Post-Silicon Validation">
+<meta property="og:description" content="From datasheet to sign-off report on one AI-powered, no-code platform.">
+<meta property="og:image" content="https://autosilica.online/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04070f">
+<link rel="icon" type="image/png" href="assets/emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#05070E;
-    --bg-panel:#0B1220;
-    --bg-panel-raised:#0F1830;
-    --line:#1B2740;
-    --text:#E8EDF7;
-    --text-dim:#8592AD;
-    --blue:#2E8FFF;
-    --blue-soft:rgba(46,143,255,0.12);
-    --cyan:#5EEAD4;
-    --amber:#FFA94D;
-    --amber-soft:rgba(255,169,77,0.12);
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3{font-family:'Space Grotesk',sans-serif; letter-spacing:-0.01em;}
-  .mono{font-family:'JetBrains Mono',monospace;}
-  a{color:inherit;}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+:root{
+  --bg:#04070f;--bg2:#080e1b;--card:#0b1324;--line:rgba(140,175,235,.13);--line2:rgba(140,175,235,.28);
+  --tx:#eaf2ff;--mut:#b3c1de;--dim:#8b9ab8;--cyan:#38d5ff;--blue:#3b7bff;--amber:#ffb454;--green:#3ddc97;
+  --grad:linear-gradient(100deg,#9be8ff 0%,#38d5ff 30%,#3b7bff 75%,#7c6cff 100%);
+  --fd:'Space Grotesk',system-ui,sans-serif;--fb:Inter,system-ui,sans-serif;--fm:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.65 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,svg{max-width:100%;display:block}
+img{height:auto}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,50px);font-weight:600}
+h3{font-size:20px;font-weight:600;letter-spacing:-.01em}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 14px var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:18px}
+.eyebrow:before{content:"";width:26px;height:1px;background:var(--cyan)}
+.lede{color:var(--mut);font-size:20px;max-width:640px;margin-top:18px}
+section{padding:112px 0;position:relative}
+.band{background:var(--bg2);border-block:1px solid var(--line)}
+.center{text-align:center}.center .lede{margin-inline:auto}
+.fine{font-size:14.5px;color:var(--dim);line-height:1.6}
 
-  /* background atmosphere */
-  body::before{
-    content:"";
-    position:fixed; inset:0;
-    background:
-      radial-gradient(1100px 600px at 15% -10%, rgba(46,143,255,0.16), transparent 60%),
-      radial-gradient(900px 500px at 100% 10%, rgba(94,234,212,0.08), transparent 60%);
-    pointer-events:none;
-    z-index:0;
-  }
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:10px;font:600 15px var(--fb);border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-p{background:var(--tx);color:#05101f;box-shadow:0 10px 34px rgba(56,213,255,.22)}
+.btn-p:hover{box-shadow:0 14px 44px rgba(56,213,255,.42)}
+.btn-g{border-color:var(--line2);background:rgba(255,255,255,.03)}
+.btn-g:hover{border-color:var(--cyan);background:rgba(56,213,255,.08)}
 
-  /* nav */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(5,7,14,0.82);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav{display:flex; align-items:center; justify-content:space-between; padding:16px 28px; max-width:1180px; margin:0 auto;}
-  .brand{display:flex; align-items:center; gap:10px;}
-  .brand img{height:34px; width:auto;}
-  .brand span{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; letter-spacing:0.01em;}
-  .nav-cta{
-    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:14px;
-    padding:9px 18px; border-radius:8px;
-    background:var(--blue); color:#04101f;
-    text-decoration:none;
-    transition:filter .2s ease;
-  }
-  .nav-cta:hover{filter:brightness(1.12);}
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:40;border-bottom:1px solid transparent;transition:background .25s,border-color .25s}
+header.solid,header.open{background:rgba(4,7,15,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font:700 19px var(--fd);white-space:nowrap}
+.brand img{width:42px;height:38px;object-fit:cover;border-radius:9px}
+.brand em{font-style:normal;color:var(--cyan)}
+.links{display:flex;gap:32px;font-size:16px;color:var(--mut)}
+.links a:hover{color:var(--tx)}
+.nav .btn{padding:10px 18px;font-size:14px}
+.burger{display:none;background:none;border:1px solid var(--line2);border-radius:8px;color:var(--tx);width:42px;height:40px;font-size:18px;cursor:pointer}
 
-  section{position:relative; z-index:1;}
+/* hero */
+.hero{padding:150px 0 90px;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(720px 520px at 78% 34%,rgba(59,123,255,.22),transparent 68%),radial-gradient(500px 380px at 8% 0,rgba(56,213,255,.10),transparent 70%)}
+.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,175,235,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(140,175,235,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse at 60% 40%,#000 15%,transparent 75%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:9px;padding:7px 14px;border:1px solid var(--line2);border-radius:99px;font:500 13px var(--fm);letter-spacing:.1em;color:var(--mut);background:rgba(8,14,27,.7)}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+h1{font-size:clamp(40px,5.6vw,70px);font-weight:700;margin:24px 0 22px}
+.hero p.sub{font-size:21px;color:var(--mut);max-width:560px}
+.hero p.sub strong{color:var(--tx);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.highlights{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px}
+.hl{position:relative;overflow:hidden;padding:36px 32px 32px;border:1px solid var(--line2);border-radius:22px;background:linear-gradient(165deg,rgba(59,123,255,.17),rgba(9,16,31,.86) 62%);backdrop-filter:blur(8px)}
+.hl:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--grad)}
+.hl-amber:before{background:var(--amber)}
+.hl>b{display:block;font:700 clamp(34px,4vw,52px)/1.05 var(--fd);letter-spacing:-.04em;white-space:nowrap}
+.hl-amber>b{color:var(--amber)}
+.hl sup{font-size:22px;vertical-align:top;margin-left:4px}
+.hl h3{font-size:22px;margin-top:18px}
+.hl p{margin-top:8px;font-size:17px;color:var(--mut)}
+.hl-note{grid-column:1/-1;font-size:15px;color:var(--dim);margin-top:-22px}
 
-  /* hero */
-  .hero{padding:76px 0 40px;}
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em;
-    color:var(--cyan); text-transform:uppercase;
-    padding:6px 12px; border:1px solid rgba(94,234,212,0.3); border-radius:999px;
-    background:rgba(94,234,212,0.06);
-    margin-bottom:22px;
-  }
-  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan);}
-  h1.hero-title{
-    font-size:clamp(34px, 5vw, 58px);
-    font-weight:700;
-    line-height:1.06;
-    max-width:820px;
-    margin-bottom:22px;
-  }
-  h1.hero-title .accent{color:var(--blue);}
-  .hero-sub{
-    font-size:18px; color:var(--text-dim); max-width:620px; margin-bottom:34px;
-  }
-  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px;}
-  .btn{
-    font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px;
-    padding:13px 24px; border-radius:10px; text-decoration:none;
-    display:inline-flex; align-items:center; gap:8px;
-    transition:transform .15s ease, filter .2s ease;
-  }
-  .btn:hover{transform:translateY(-1px);}
-  .btn-primary{background:var(--blue); color:#04101f;}
-  .btn-primary:hover{filter:brightness(1.12);}
-  .btn-outline{border:1px solid var(--line); color:var(--text); background:var(--bg-panel);}
-  .btn-outline:hover{border-color:var(--blue);}
+.chipstage{position:relative;aspect-ratio:1;width:100%;max-width:520px;margin:0 auto}
+.chipstage svg{width:100%;height:100%;overflow:visible}
+.trace{fill:none;stroke:rgba(140,175,235,.22);stroke-width:1.4}
+.pulse{fill:none;stroke:var(--cyan);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 94;animation:flow 3.2s linear infinite;filter:drop-shadow(0 0 5px var(--cyan))}
+.pulse.b{stroke:var(--amber);filter:drop-shadow(0 0 5px var(--amber));animation-duration:4.1s}
+@keyframes flow{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.core{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.chip-float{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid var(--line2);border-radius:12px;background:rgba(9,16,31,.86);backdrop-filter:blur(8px);font:500 13.5px var(--fm);white-space:nowrap;box-shadow:0 16px 40px rgba(0,0,0,.45);animation:bob 6s ease-in-out infinite}
+.chip-float i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.chip-float:nth-of-type(2){animation-delay:-1.5s}.chip-float:nth-of-type(3){animation-delay:-3s}.chip-float:nth-of-type(4){animation-delay:-4.5s}
+@keyframes bob{50%{transform:translateY(-8px)}}
 
-  /* video showcase — signature element */
-  .video-frame{
-    position:relative;
-    border-radius:16px;
-    border:1px solid var(--line);
-    background:var(--bg-panel);
-    padding:10px;
-    box-shadow:0 0 0 1px rgba(46,143,255,0.06), 0 40px 100px -30px rgba(46,143,255,0.25);
-  }
-  .video-frame::before{
-    content:"● ● ●";
-    display:block;
-    font-size:10px; letter-spacing:6px; color:var(--text-dim);
-    padding:6px 10px 12px;
-  }
-  .video-frame video{
-    width:100%; display:block; border-radius:10px; background:#000;
-    border:1px solid var(--line);
-  }
-  .video-caption{
-    display:flex; justify-content:space-between; align-items:center;
-    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text-dim);
-    padding:12px 10px 4px;
-  }
-  .video-caption .rec{color:#ff6b6b; display:flex; align-items:center; gap:6px;}
-  .video-caption .rec .dot{width:7px; height:7px; border-radius:50%; background:#ff6b6b; animation:pulse 1.8s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:.35;}}
-  @media (prefers-reduced-motion: reduce){ .video-caption .rec .dot{animation:none;} }
+/* workflow stages */
+.flow{background:var(--bg2);border-block:1px solid var(--line)}
+.stages{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.stages li{position:relative;padding:34px 32px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01));transition:border-color .25s,transform .25s,box-shadow .25s,opacity .7s}
+.stages li:hover{border-color:var(--cyan);transform:translateY(-5px);box-shadow:0 22px 50px rgba(30,100,255,.18)}
+.ic{width:62px;height:62px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(145deg,#1a9fdc,#4b45d6);box-shadow:0 12px 30px rgba(59,123,255,.4)}
+.ic svg{width:31px;height:31px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stages .no{position:absolute;top:34px;right:30px;font:600 13px var(--fm);letter-spacing:.12em;color:var(--cyan)}
+.stages h3{font-size:24px;margin:24px 0 10px}
+.stages p{font-size:17px;color:var(--mut)}
 
-  /* section headers */
-  .section-head{max-width:640px; margin:0 auto 44px;}
-  .section-head.left{margin:0 0 44px;}
-  .section-eyebrow{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.1em; color:var(--blue); text-transform:uppercase; margin-bottom:12px;}
-  .section-title{font-size:clamp(26px,3.4vw,36px); font-weight:700; margin-bottom:14px;}
-  .section-sub{color:var(--text-dim); font-size:16px;}
+/* USPs */
+.usps{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;margin-top:56px}
+.usp{grid-column:span 6;position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008));border:1px solid var(--line);border-radius:20px;padding:34px;transition:border-color .25s,transform .25s}
+.usp:hover{border-color:rgba(56,213,255,.45);transform:translateY(-4px)}
+.usp.w7{grid-column:span 7}.usp.w5{grid-column:span 5}
+.usp .big{font:700 clamp(40px,5vw,62px) var(--fd);letter-spacing:-.04em;line-height:1;margin-bottom:20px}
+.usp h3{margin-bottom:10px;font-size:22px}
+.usp p{color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pills span{font:500 13.5px var(--fm);border:1px solid var(--line2);border-radius:99px;padding:8px 13px;color:#bdd0f0}
 
-  /* how it works */
-  .how{padding:90px 0;}
-  .how-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
-  .how-card{
-    background:var(--bg-panel); border:1px solid var(--line); border-radius:14px; padding:26px;
-    transition:border-color .2s ease, transform .2s ease;
-  }
-  .how-card:hover{border-color:rgba(46,143,255,0.35); transform:translateY(-3px);}
-  .how-num{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--blue); margin-bottom:14px;}
-  .how-card h3{font-size:19px; margin-bottom:10px;}
-  .how-card p{color:var(--text-dim); font-size:14.5px;}
+/* compare */
+.table{margin-top:52px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:18px 24px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child>*{border-bottom:0}
+thead th{font:600 13.5px var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+thead th:last-child{color:var(--cyan)}
+tbody th{font:600 17px var(--fd);width:24%}
+td{color:var(--mut);width:36%}
+td:last-child{color:var(--tx);background:rgba(56,213,255,.055)}
+td:last-child:before{content:"✓";color:var(--green);font-weight:700;margin-right:10px}
 
-  /* proof strip */
-  .proof{padding:20px 0 100px;}
-  .proof-grid{display:grid; grid-template-columns:1.15fr 1fr; gap:20px; margin-bottom:20px;}
-  .shot{
-    border-radius:14px; overflow:hidden; border:1px solid var(--line);
-    background:var(--bg-panel);
-  }
-  .shot img{width:100%; display:block;}
-  .shot-cap{
-    padding:14px 18px; font-size:13.5px; color:var(--text-dim);
-    border-top:1px solid var(--line);
-  }
-  .shot-cap b{color:var(--text); font-weight:600;}
-  .proof-row3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+/* platform screens */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:52px}
+.shot{display:flex;flex-direction:column;border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:#06101f;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.shot img{width:100%;aspect-ratio:1034/702;object-fit:contain;background:#06101f;margin:auto 0}
+.shot figcaption{padding:20px 24px;border-top:1px solid var(--line);color:var(--mut);background:var(--card)}
+.shot figcaption strong{display:block;color:var(--tx);font-family:var(--fd);font-weight:600}
 
-  /* instrument platform section */
-  .instrument{padding:90px 0; background:var(--bg-panel); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
-  .instrument .wrap{display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:center;}
-  .inst-badge{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
-    color:var(--amber); border:1px solid rgba(255,169,77,0.35); background:var(--amber-soft);
-    padding:6px 12px; border-radius:999px; margin-bottom:18px;
-  }
-  .instrument h2{font-size:clamp(24px,3vw,32px); margin-bottom:16px;}
-  .instrument p{color:var(--text-dim); font-size:15.5px; margin-bottom:14px;}
-  .instrument ul{list-style:none; margin:22px 0 30px;}
-  .instrument li{
-    display:flex; gap:10px; align-items:flex-start; margin-bottom:12px; font-size:14.5px; color:var(--text-dim);
-  }
-  .instrument li::before{content:"→"; color:var(--amber); font-family:'JetBrains Mono',monospace; flex-shrink:0;}
-  .instrument .shot{border-color:rgba(255,169,77,0.25);}
-  .btn-amber{background:var(--amber); color:#1a0f00;}
-  .btn-amber:hover{filter:brightness(1.1);}
+/* market + principles */
+.duo{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:52px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:44px 34px;background:var(--card);text-align:center}
+.stat b{display:block;font:700 clamp(54px,8vw,92px) var(--fd);letter-spacing:-.04em;line-height:1}
+.stat span{display:block;margin-top:14px;color:var(--mut)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px}
+.card{border:1px solid var(--line);border-radius:18px;padding:30px;background:rgba(255,255,255,.02)}
+.card .k{font:500 12px var(--fm);color:var(--cyan);margin-bottom:14px}
+.card p{color:var(--mut);margin-top:10px;font-size:17px}
 
-  /* cta footer */
-  .cta{padding:100px 0 60px; text-align:center;}
-  .cta h2{font-size:clamp(28px,4vw,42px); max-width:640px; margin:0 auto 18px;}
-  .cta p{color:var(--text-dim); font-size:16px; max-width:520px; margin:0 auto 34px;}
-  .cta .btn{font-size:16px; padding:15px 30px;}
-  footer{
-    border-top:1px solid var(--line); padding:32px 0; text-align:center;
-    color:var(--text-dim); font-size:13px;
-  }
-  footer .mono{font-size:12px;}
+/* author */
+.author{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.photo{position:relative;width:100%;max-width:420px;justify-self:center}
+.photo:before{content:"";position:absolute;inset:-18px 18px 18px -18px;border:1px solid var(--line2);border-radius:26px}
+.photo figure{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 70px rgba(59,123,255,.2)}
+.photo img{width:100%}
+.photo figcaption{position:absolute;inset:auto 0 0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(4,7,15,.94))}
+.photo figcaption b{display:block;font:700 26px var(--fd)}
+.photo figcaption span{font:500 12px var(--fm);color:var(--cyan);letter-spacing:.06em}
+.bio p{color:var(--mut);margin-top:18px;font-size:17px}
+.bio p strong{color:var(--tx);font-weight:600}
+.bio .pills{margin-top:30px}
 
-  @media (max-width:860px){
-    .how-grid{grid-template-columns:1fr;}
-    .proof-grid{grid-template-columns:1fr;}
-    .proof-row3{grid-template-columns:1fr;}
-    .instrument .wrap{grid-template-columns:1fr; gap:32px;}
-    .instrument{padding:60px 0;}
-    .hero{padding:52px 0 24px;}
-  }
+/* faq */
+.faq{max-width:820px;margin:48px auto 0}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;padding:24px 0;font:600 18px var(--fd)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--cyan);font-size:24px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{color:var(--mut);padding:0 0 24px}
 
-  :focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+/* request form */
+dialog{margin:auto;width:min(620px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:1px solid var(--line2);border-radius:20px;background:#0a1222;color:var(--tx);padding:30px;box-shadow:0 40px 120px rgba(0,0,0,.7)}
+dialog::backdrop{background:rgba(2,4,10,.78);backdrop-filter:blur(6px)}
+dialog h3{font-size:26px;padding-right:44px}
+dialog>p{color:var(--mut);font-size:14.5px;margin-top:8px}
+.close{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:9px;border:1px solid var(--line2);background:none;color:var(--tx);font-size:20px;cursor:pointer}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.form label{display:block;font-size:13px;color:var(--mut)}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{width:100%;margin-top:6px;padding:11px 13px;border-radius:9px;border:1px solid var(--line2);background:#060c19;color:var(--tx);font:400 15px var(--fb)}
+.form textarea{min-height:96px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--cyan)}
+.form .honey{position:absolute;left:-9999px}
+.form button[type=submit]{grid-column:1/-1}
+.form button:disabled{opacity:.6;cursor:wait;transform:none}
+.status{grid-column:1/-1;font-size:14px}
+.status:empty{display:none}
+.status.err{color:var(--amber)}
+.status a{text-decoration:underline}
+.sent{text-align:center;padding:26px 0 6px}
+.sent b{display:block;font:600 22px var(--fd);color:var(--green);margin-bottom:8px}
+.sent p{color:var(--mut)}
+
+/* cta */
+.final{border:1px solid var(--line2);border-radius:28px;padding:76px 28px;text-align:center;background:radial-gradient(760px 340px at 50% 0,rgba(59,123,255,.28),transparent 72%),var(--card)}
+.final .cta{justify-content:center}
+.final .lede{margin-inline:auto}
+.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;margin-top:28px;list-style:none;font-size:15px;color:#c4d4f2}
+.steps li span{font-family:var(--fm);color:var(--cyan);margin-right:8px}
+
+footer{border-top:1px solid var(--line);padding:44px 0 36px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;font-size:14px;color:var(--mut)}
+footer .fine{margin-top:24px}
+
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .links{display:none;position:absolute;top:74px;inset-inline:0;flex-direction:column;gap:0;padding:8px 24px 18px;background:#04070f;border-bottom:1px solid var(--line)}
+  header.open .links{display:flex}
+  .links a{padding:12px 0}
+  .burger{display:block}
+  .nav .btn{margin-left:auto}
+  .hero .wrap,.author{grid-template-columns:minmax(0,1fr)}
+  .chipstage{max-width:440px}
+  .highlights{grid-template-columns:minmax(0,1fr)}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .usp,.usp.w7,.usp.w5{grid-column:span 12}
+  .trio{grid-template-columns:1fr}
+  .photo{max-width:400px;margin:0 auto 12px}
+}
+@media(max-width:640px){
+  section{padding:76px 0}
+  .hero{padding:118px 0 60px}
+  .wrap{padding:0 18px}
+  .nav .btn{display:none}
+  .burger{margin-left:auto}
+  .stages{grid-template-columns:minmax(0,1fr)}
+  .stages li,.hl{padding:28px 24px}
+  .stages .no{top:28px;right:24px}
+  .chipstage{max-width:310px}
+  .chip-float{font-size:10px;padding:7px 9px}
+  .duo,.shots,.form{grid-template-columns:1fr}
+  .usp{padding:26px}
+  thead{display:none}
+  table,tbody,tr,th,td{display:block;width:100%!important}
+  th,td{border:0;padding:8px 20px}
+  tr{border-bottom:1px solid var(--line);padding:12px 0}
+  td:before{content:"Conventional: ";color:var(--dim)}
+  td:last-child{margin-top:6px}
+  .cta .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
 
-<header>
-  <div class="nav">
-    <div class="brand">
-      <img src="assets/logo.png" alt="AutoSilica AI logo" />
-      <span>AutoSilica&nbsp;AI</span>
-    </div>
-    <a class="nav-cta" href="#cta">Request Access</a>
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="assets/emblem.png" alt="" width="42" height="38"><span>AutoSilica <em>AI</em></span></a>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#why">Why AutoSilica</a>
+      <a href="#platform">Platform</a>
+      <a href="#author">About the Author</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-p" data-form="Pilot" href="mailto:contact@autosilica.online?subject=AutoSilica%20AI%20Pilot%20Request">Request a pilot</a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links">≡</button>
   </div>
 </header>
 
+<main id="top">
+
 <section class="hero">
   <div class="wrap">
-    <div class="eyebrow"><span class="dot"></span> ENTERPRISE POST-SILICON VALIDATION PLATFORM</div>
-    <h1 class="hero-title">Post-silicon validation, <span class="accent">run end to end</span> — not spreadsheet by spreadsheet.</h1>
-    <p class="hero-sub">AutoSilica AI configures PVT sweeps, drives lab instruments, collects measurements, checks them against spec, and writes the report — automatically, on a safety-gated execution layer built for real hardware.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="#cta">Talk to us</a>
-      <a class="btn btn-outline" href="https://autosilica-demo.eaunoit.workers.dev/" target="_blank" rel="noopener">Try the live instrument demo →</a>
-    </div>
-
-    <div class="video-frame">
-      <video controls muted autoplay loop playsinline preload="metadata">
-        <source src="assets/demo.mp4" type="video/mp4" />
-      </video>
-      <div class="video-caption">
-        <span class="rec"><span class="dot"></span> LIVE PRODUCT WALKTHROUGH</span>
-        <span>GPIO validation · Full PVT sweep · Auto-generated report</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="how">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-eyebrow">The Workflow</div>
-      <h2 class="section-title">Three steps replace weeks of manual bring-up work</h2>
-      <p class="section-sub">Every run is deterministic and logged — the same corner, the same way, every time.</p>
-    </div>
-    <div class="how-grid">
-      <div class="how-card">
-        <div class="how-num">CONFIGURE</div>
-        <h3>Define the sweep</h3>
-        <p>Pick temperatures, core/IO voltages, drive strength, and slew rate — or sweep all of them across the full PVT matrix in one run.</p>
-      </div>
-      <div class="how-card">
-        <div class="how-num">EXECUTE</div>
-        <h3>Instruments run themselves</h3>
-        <p>Power supplies, oscilloscopes, and thermal chambers are sequenced and measured automatically, corner by corner, with every step logged.</p>
-      </div>
-      <div class="how-card">
-        <div class="how-num">ANALYZE</div>
-        <h3>Report writes itself</h3>
-        <p>Pass/fail against spec, yield, worst-corner margins, and an executive summary — generated the moment the sweep finishes.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="proof">
-  <div class="wrap">
-    <div class="section-head">
-      <div class="section-eyebrow">From the Live Platform</div>
-      <h2 class="section-title">Real output, not a mockup</h2>
-      <p class="section-sub">Every screen below is from an actual AutoSilica AI run.</p>
-    </div>
-
-    <div class="proof-grid">
-      <div class="shot">
-        <img src="assets/screenshot-results.jpg" alt="Validation results table with PASS/FAIL rows and yield summary cards" />
-        <div class="shot-cap"><b>31 pass, 5 fail, 86.11% yield</b> — every PVT corner logged with margin data, ready to export.</div>
-      </div>
-      <div class="shot">
-        <img src="assets/screenshot-summary.jpg" alt="Auto-generated executive summary with pass/fail donut chart" />
-        <div class="shot-cap"><b>Executive summary, generated automatically</b> — coverage, worst margin, and a written AI observation.</div>
-      </div>
-    </div>
-
-    <div class="proof-row3">
-      <div class="shot" style="grid-column: span 1;">
-        <img src="assets/screenshot-chart.jpg" alt="GPIO runtime analysis chart across PVT conditions" />
-        <div class="shot-cap">Runtime distribution across every PVT condition, charted without touching a spreadsheet.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="instrument">
-  <div class="wrap">
     <div>
-      <div class="inst-badge">⚙ Foundational Layer</div>
-      <h2>Built on a safety-gated instrument automation platform</h2>
-      <p>AutoSilica AI doesn't talk to lab hardware directly — it sits on top of the <b>AutoSilica Instrument Platform</b>, a standalone, vendor-agnostic execution layer we built first, on purpose.</p>
-      <ul>
-        <li>No unsafe command reaches an instrument — every parameter is checked against a limit before it's sent, never after.</li>
-        <li>Works across vendors — Keysight, Tektronix, Rigol — through one common interface, not one driver per instrument.</li>
-        <li>Describe a measurement in plain language; the platform resolves it into a validated plan before anything touches hardware.</li>
-      </ul>
-      <a class="btn btn-amber" href="https://autosilica-demo.eaunoit.workers.dev/" target="_blank" rel="noopener">Open the live instrument demo →</a>
+      <span class="tag"><i></i>MVP READY · OPEN FOR PILOTS</span>
+      <h1>Post-silicon validation, <span class="grad">end to end.</span></h1>
+      <p class="sub">A specification-driven, <strong>no-code AI platform</strong> that takes you from datasheet to engineering-ready report: test planning, code generation, instrument control, PVT characterization and failure analysis in one place.</p>
+      <div class="cta">
+        <a class="btn btn-p" data-form="Pilot" href="mailto:contact@autosilica.online?subject=AutoSilica%20AI%20Pilot%20Request">Request a pilot →</a>
+        <a class="btn btn-g" data-form="Private demo" href="mailto:contact@autosilica.online?subject=AutoSilica%20AI%20Demo%20Request">Request a private demo</a>
+      </div>    </div>
+
+    <div class="chipstage" aria-hidden="true">
+      <svg viewBox="0 0 520 520">
+        <defs>
+          <linearGradient id="die" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9be8ff"/><stop offset=".45" stop-color="#3b7bff"/><stop offset="1" stop-color="#3a2a9e"/></linearGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#3b7bff" stop-opacity=".55"/><stop offset="1" stop-color="#3b7bff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <circle class="core" cx="260" cy="260" r="220" fill="url(#halo)"/>
+        <g class="trace" id="traces">
+          <path d="M200 170V110L150 60H40"/><path d="M230 170V80L260 50V0"/><path d="M290 170V95L335 50H450"/><path d="M320 170V130L370 80"/>
+          <path d="M200 350V410L150 460H60"/><path d="M230 350V440L200 470V520"/><path d="M290 350V430L340 480H430"/><path d="M320 350V390L370 440"/>
+          <path d="M170 200H110L70 160H0"/><path d="M170 240H80L50 270H0"/><path d="M170 290H120L70 340V390"/><path d="M170 320H140L110 350"/>
+          <path d="M350 200H410L450 160H520"/><path d="M350 240H440L470 270H520"/><path d="M350 290H400L450 340V420"/><path d="M350 320H380L410 350"/>
+        </g>
+        <g>
+          <path class="pulse" pathLength="100" d="M40 60H150L200 110V170"/>
+          <path class="pulse b" pathLength="100" d="M450 50H335L290 95V170"/>
+          <path class="pulse" pathLength="100" d="M0 160H70L110 200H170" style="animation-delay:-1.1s"/>
+          <path class="pulse" pathLength="100" d="M350 240H440L470 270H520" style="animation-delay:-2s"/>
+          <path class="pulse b" pathLength="100" d="M350 320H380L410 350" style="animation-delay:-.6s"/>
+          <path class="pulse" pathLength="100" d="M290 350V430L340 480H430" style="animation-delay:-2.6s"/>
+          <path class="pulse b" pathLength="100" d="M200 350V410L150 460H60" style="animation-delay:-1.8s"/>
+        </g>
+        <rect x="170" y="170" width="180" height="180" rx="20" fill="#0a1428" stroke="rgba(155,232,255,.45)" stroke-width="1.5"/>
+        <rect x="192" y="192" width="136" height="136" rx="10" fill="url(#die)" opacity=".95"/>
+        <g stroke="rgba(4,7,15,.35)" stroke-width="1.5"><path d="M226 192V328M260 192V328M294 192V328M192 226H328M192 260H328M192 294H328"/></g>
+        <rect x="222" y="232" width="76" height="56" rx="8" fill="#06101f"/>
+        <text x="260" y="270" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-weight="700" font-size="30" fill="#eaf2ff">AI</text>
+      </svg>
+      <div class="chip-float" style="left:-2%;top:17%"><i></i>Datasheet parsed</div>
+      <div class="chip-float" style="right:-2%;top:28%"><i></i>Test plan generated</div>
+      <div class="chip-float" style="left:2%;bottom:17%"><i style="background:var(--amber)"></i>PVT sweep running</div>
+      <div class="chip-float" style="right:4%;bottom:8%"><i></i>Report ready</div>
     </div>
-    <div class="shot">
-      <img src="assets/screenshot-instrument.png" alt="AutoSilica Instrument Platform live demo showing a safety-approved measurement and captured waveform" />
-      <div class="shot-cap">Live: a real safety-gated measurement, approved and captured, running against the actual backend.</div>
+
+    <div class="highlights">
+      <div class="hl hl-amber"><b>3–5×<sup>*</sup></b><h3>Higher productivity</h3><p>Our target over traditional script-based workflows.</p></div>
+      <div class="hl"><b class="grad">End-to-end</b><h3>Specification to sign-off</h3><p>Planning, execution, debug and reporting on one platform.</p></div>
+      <div class="hl"><b class="grad">No-code</b><h3>No manual scripting</h3><p>AI builds the test sequences. Engineers edit them visually.</p></div>
+    </div>
+    <p class="hl-note">* A target to be measured in customer pilots, not yet a verified customer result.</p>
+  </div>
+</section>
+
+<section class="flow" aria-labelledby="flow-title">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">How it works</div>
+      <h2 id="flow-title">One flow, from <span class="grad">specification to sign-off.</span></h2>
+    </div>
+    <ol class="stages">
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></div><span class="no">STEP 01</span><h3>Specification</h3><p>Upload the datasheet. Limits and operating conditions are extracted.</p></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l1.5 1.5L8 5M4 12l1.5 1.5L8 11M4 18l1.5 1.5L8 17M11 6h9M11 12h9M11 18h9"/></svg></div><span class="no">STEP 02</span><h3>Validation plan</h3><p>Test cases and PVT conditions are drafted for your approval.</p></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div><span class="no">STEP 03</span><h3>Code &amp; sequences</h3><p>AI builds the test sequence. Change it visually, without code.</p></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M6 12h2l2-4 3 8 2-4h3"/></svg></div><span class="no">STEP 04</span><h3>Instrument control</h3><p>Supplies, scopes and thermal units run behind safety checks.</p></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v8M17 6h3M17 10h3"/></svg></div><span class="no">STEP 05</span><h3>PVT &amp; debug</h3><p>Sweep the corners, trace every command and find what failed.</p></li>
+      <li class="rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 14l2.5 2.5L16 12"/></svg></div><span class="no">STEP 06</span><h3>Sign-off report</h3><p>Pass/fail, margins and charts in an engineering-ready report.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Why AutoSilica</div>
+      <h2>Built to replace the patchwork,<br><span class="grad">not to add to it.</span></h2>
+      <p class="lede">Validation today is often stitched together from hand-written scripts, separate tools and manual reporting. AutoSilica AI is designed to run the whole engineering workflow in one intelligent environment.</p>
+    </div>
+    <div class="usps">
+      <article class="usp w7 rv">
+        <div class="big grad">No-code</div>
+        <h3>A complete LabVIEW / TestStand replacement, with advanced AI</h3>
+        <p>AutoSilica is designed to fully replace conventional LabVIEW/TestStand-based validation flows. It unifies end-to-end validation and removes the dependence on extensive manual scripting and fragmented tools.</p>
+        <div class="pills"><span>Spec-driven</span><span>AI code generation</span><span>Visual sequencer</span><span>Instrument control</span></div>
+      </article>
+      <article class="usp w5 rv">
+        <div class="big" style="color:var(--amber)">3–5×</div>
+        <h3>Higher productivity, as our target</h3>
+        <p>Test planning, execution, debugging and reporting are where engineering weeks go. Automating them is how we aim for 3–5× over traditional workflows.</p>
+        <div class="pills"><span>Planning</span><span>Execution</span><span>Debug</span><span>Reporting</span></div>
+      </article>
+      <article class="usp w5 rv">
+        <div class="big grad">Faster</div>
+        <h3>Reduced time-to-market</h3>
+        <p>Shorter validation cycles and less engineering effort, with the potential to save semiconductor companies millions of dollars across product programs.</p>
+        <div class="pills"><span>Shorter cycles</span><span>Lower cost</span></div>
+      </article>
+      <article class="usp w7 rv">
+        <div class="big grad">Global</div>
+        <h3>One unified system, highly scalable</h3>
+        <p>A single integrated platform for teams across global locations, built to scale across products, semiconductor IPs and engineering teams.</p>
+        <div class="pills"><span>Multi-site</span><span>Multi-product</span><span>Multi-IP</span><span>Multi-team</span></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="cta" id="cta">
+<section class="band">
   <div class="wrap">
-    <h2>We're raising to take this from lab to fab floor.</h2>
-    <p>If you validate silicon for a living, we'd like ten minutes of your time — and a chance to show you a live run against your own bench.</p>
-    <a class="btn btn-primary" href="mailto:mukeshece70@gmail.com">Get in touch</a>
+    <div class="center rv">
+      <div class="eyebrow">The difference</div>
+      <h2>Automating measurements<br>is not automating validation.</h2>
+      <p class="lede">Many solutions focus on the measurement. AutoSilica aims at the broader validation engineering workflow around it.</p>
+    </div>
+    <div class="table rv">
+      <table>
+        <thead><tr><th scope="col">Stage</th><th scope="col">Conventional workflow</th><th scope="col">AutoSilica AI, by design</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Test planning</th><td>Read the datasheet, build the plan by hand</td><td>Plan and test cases drafted from the specification</td></tr>
+          <tr><th scope="row">Test sequences</th><td>Hand-coded LabVIEW, TestStand or Python</td><td>AI-generated, edited visually without code</td></tr>
+          <tr><th scope="row">Instrument control</th><td>Drivers and scripts maintained per bench</td><td>Common execution layer with safety checks</td></tr>
+          <tr><th scope="row">PVT characterization</th><td>Sweeps scripted and monitored manually</td><td>Sweeps configured and sequenced by the platform</td></tr>
+          <tr><th scope="row">Debug &amp; analysis</th><td>Logs and CSVs sifted across tools</td><td>Results, traces and limits in one view</td></tr>
+          <tr><th scope="row">Reporting</th><td>Charts and slides assembled afterwards</td><td>Engineering-ready report generated from the run</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
+
+<section id="platform" class="band">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">The platform</div>
+      <h2>A glimpse, not the blueprint.</h2>
+      <p class="lede">Two views from a validation run. The full walkthrough is shared privately with prospective partners.</p>
+    </div>
+    <div class="shots">
+      <figure class="shot rv">
+        <img src="assets/ui-lab.webp" width="1034" height="702" loading="lazy" alt="Instrument monitor with measurement counts and a thermal settling chart">
+        <figcaption><strong>Live run monitoring</strong>Measurements and thermal settling as the run happens.</figcaption>
+      </figure>
+      <figure class="shot rv">
+        <img src="assets/ui-report.webp" width="777" height="437" loading="lazy" alt="Executive summary with pass, fail and yield across PVT conditions">
+        <figcaption><strong>Engineering-ready report</strong>Pass/fail and yield across PVT conditions.</figcaption>
+      </figure>
+    </div>
+    <p class="fine center" style="margin-top:20px">Screens are from the AutoSilica simulator backend. Values are simulated, not hardware measurements.</p>
+    <div class="cta" style="justify-content:center"><a class="btn btn-g" data-form="Private demo" href="mailto:contact@autosilica.online?subject=AutoSilica%20AI%20Demo%20Request">Request a private demo</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">The opportunity</div>
+      <h2>A large market, still running on manual effort.</h2>
+    </div>
+    <div class="duo">
+      <div class="stat rv"><b class="grad">$15B+</b><span>Global semiconductor test equipment market</span></div>
+      <div class="stat rv"><b class="grad">$5.4B</b><span>Post-silicon testing solutions market, approximately</span></div>
+    </div>
+    <p class="fine center" style="margin-top:16px">Market figures are industry estimates.</p>
+    <div class="trio">
+      <div class="card rv"><div class="k">SAFETY</div><h3>Checked before it reaches hardware</h3><p>Parameters are validated against limits before a command is sent to an instrument.</p></div>
+      <div class="card rv"><div class="k">OPENNESS</div><h3>Vendor-agnostic by design</h3><p>One execution layer across instrument makers, instead of a separate flow for every box on the bench.</p></div>
+      <div class="card rv"><div class="k">TRUST</div><h3>Traceable evidence</h3><p>Runs, measurements and reports keep their provenance, so engineers can review before sign-off.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="author" class="band">
+  <div class="wrap author">
+    <div class="photo">
+      <figure>
+        <img src="assets/mukesh-das.jpg" width="520" height="840" loading="lazy" alt="Mukesh Das, founder of AutoSilica AI">
+        <figcaption><b>Mukesh Das</b><span>FOUNDER &amp; CEO · AUTOSILICA AI</span></figcaption>
+      </figure>
+    </div>
+    <div class="bio">
+      <div class="eyebrow">About the Author</div>
+      <h2>Built by someone who has <span class="grad">lived the problem.</span></h2>
+      <p><strong>Mukesh Das</strong> is the founder of AutoSilica AI, with <strong>12+ years of experience in AI, silicon design and silicon validation</strong>, spanning engineering leadership, research and product execution.</p>
+      <p>Having worked hands-on with silicon design, bring-up, characterization, debug and validation automation, Mukesh is building AutoSilica AI to fix the workflows validation engineers struggle with every day.</p>
+      <div class="pills"><span>Silicon design</span><span>Silicon validation</span><span>Silicon bring-up</span><span>Characterization</span><span>Silicon debug</span><span>Validation automation</span><span>AI products</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="center rv">
+      <div class="eyebrow">FAQ</div>
+      <h2>Straight answers</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>What is AutoSilica AI?</summary><p>A specification-driven, no-code AI platform for post-silicon validation. It covers test planning, validation code generation, instrument control, PVT characterization, failure analysis and reporting.</p></details>
+      <details><summary>Does it replace LabVIEW and TestStand?</summary><p>That is what it is designed to do: move LabVIEW/TestStand-based validation flows into one AI-powered, no-code environment. A pilot is the right way to check the fit for your bench and your IPs.</p></details>
+      <details><summary>Where does the 3–5× figure come from?</summary><p>It is our productivity target compared with traditional script-based workflows. It is not yet a verified customer result, and measuring it on real work is a goal of our pilots.</p></details>
+      <details><summary>What stage is the product at?</summary><p>The MVP is ready for a real-world pilot. Product demos run on our simulator backend and are shared privately on request.</p></details>
+      <details><summary>How do we start a pilot?</summary><p>Send the request form with the device or IP you want to validate. We start from your datasheet and agree on the scope and success measures together.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="pilot">
+  <div class="wrap">
+    <div class="final rv">
+      <div class="eyebrow">Pilot program</div>
+      <h2>Bring your datasheet.<br><span class="grad">We'll show you the run.</span></h2>
+      <p class="lede">We are looking for semiconductor teams to pilot AutoSilica AI on a real validation problem.</p>
+      <ul class="steps"><li><span>01</span>Share your device or IP</li><li><span>02</span>Walk through a live run</li><li><span>03</span>Pilot on your bench</li></ul>
+      <div class="cta">
+        <a class="btn btn-p" data-form="Pilot" href="mailto:contact@autosilica.online?subject=AutoSilica%20AI%20Pilot%20Request">Request pilot access →</a>
+        <a class="btn btn-g" id="copymail" href="mailto:contact@autosilica.online">contact@autosilica.online</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
   <div class="wrap">
-    <span class="mono">AutoSilica AI — mukeshece70@gmail.com</span>
+    <div class="foot">
+      <a class="brand" href="#top"><img src="assets/emblem.png" alt="" width="42" height="38"><span>AutoSilica <em>AI</em></span></a>
+      <span>Specification-driven validation automation</span>
+      <a href="mailto:contact@autosilica.online">contact@autosilica.online</a>
+    </div>
+    <p class="fine">© 2026 AutoSilica AI. LabVIEW and TestStand are trademarks of National Instruments. AutoSilica AI is not affiliated with or endorsed by National Instruments.</p>
   </div>
 </footer>
 
+<dialog id="req" aria-labelledby="req-title">
+  <button class="close" type="button" aria-label="Close">×</button>
+  <h3 id="req-title">Request a pilot</h3>
+  <p>Tell us who you are and what you want to validate. We reply by email.</p>
+  <form class="form" id="reqform">
+    <label>Full name *<input name="name" required autocomplete="name"></label>
+    <label>Work email *<input name="email" type="email" required autocomplete="email"></label>
+    <label>Company *<input name="company" required autocomplete="organization"></label>
+    <label>Job title<input name="job_title" autocomplete="organization-title"></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel"></label>
+    <label>I would like<select name="request_type"><option>Pilot</option><option>Private demo</option></select></label>
+    <label class="full">Address *<input name="address" required autocomplete="street-address" placeholder="Street, city, country"></label>
+    <label class="full">Device / IP to validate, or your message<textarea name="message"></textarea></label>
+    <label class="honey" aria-hidden="true">Leave empty<input name="_honey" tabindex="-1" autocomplete="off"></label>
+    <button class="btn btn-p" type="submit">Send request</button>
+    <div class="status" role="status"></div>
+    <p class="fine full">We use these details only to reply to your request. The form is delivered to us by FormSubmit.</p>
+  </form>
+  <div class="sent" id="sent" hidden><b>Request sent</b><p>Thank you. We will get back to you by email.</p></div>
+</dialog>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var hdr=document.getElementById('hdr'),burger=document.getElementById('burger');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>20)}
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  function menu(open){hdr.classList.toggle('open',open);burger.setAttribute('aria-expanded',open)}
+  burger.addEventListener('click',function(){menu(!hdr.classList.contains('open'))});
+  document.getElementById('links').addEventListener('click',function(e){if(e.target.tagName==='A')menu(false)});
+
+  // request form: every request is emailed to this address
+  var ENDPOINT='https://formsubmit.co/ajax/contact@autosilica.online';
+  var dlg=document.getElementById('req'),form=document.getElementById('reqform'),sent=document.getElementById('sent'),
+      status=form.querySelector('.status'),send=form.querySelector('[type=submit]');
+  if(dlg.showModal){
+    document.querySelectorAll('[data-form]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        e.preventDefault();
+        var type=a.getAttribute('data-form');
+        form.request_type.value=type;
+        document.getElementById('req-title').textContent=type==='Pilot'?'Request a pilot':'Request a private demo';
+        form.hidden=false;sent.hidden=true;status.textContent='';
+        menu(false);dlg.showModal();
+      });
+    });
+    dlg.querySelector('.close').addEventListener('click',function(){dlg.close()});
+  }
+  function failed(){
+    status.className='status err';
+    status.innerHTML='The request could not be sent. Please email us at <a href="mailto:contact@autosilica.online">contact@autosilica.online</a>.';
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var data={};new FormData(form).forEach(function(v,k){data[k]=v});
+    data._subject='AutoSilica AI: '+data.request_type+' request from '+data.name+' ('+data.company+')';
+    data._template='table';
+    send.disabled=true;status.className='status';status.textContent='Sending…';
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        if(String(j.success)!=='true')return failed();
+        form.reset();form.hidden=true;sent.hidden=false;
+      })
+      .catch(failed)
+      .then(function(){send.disabled=false});
+  });
+
+  // the address button also copies it, for visitors with no mail app set up
+  var copy=document.getElementById('copymail');
+  copy.addEventListener('click',function(){
+    if(!navigator.clipboard)return;
+    navigator.clipboard.writeText('contact@autosilica.online').then(function(){
+      copy.textContent='Email address copied ✓';
+      setTimeout(function(){copy.textContent='contact@autosilica.online'},2500);
+    });
+  });
+
+  var items=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){items.forEach(function(el){el.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
+  items.forEach(function(el){io.observe(el)});
+})();
+</script>
 </body>
 </html>
